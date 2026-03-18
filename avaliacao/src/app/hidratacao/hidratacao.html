@@ -1,0 +1,25 @@
+<h1>Calculadora de Hidratação</h1>
+<div class="container">
+  <div class="input-group">
+    <label for="peso">Peso (kg): <br></label>
+    <input type="number" [(ngModel)]="peso" placeholder="Digite seu peso em kg">
+  </div>
+<br>
+  <div class="input-group">
+    <label for="atividade">Nível de Atividade: <br></label>
+    <select id="atividade" [(ngModel)]="atividade">
+      <option value="1">Sedentário</option>
+      <option value="2">Moderado</option>
+      <option value="3">Intenso</option>
+    </select>
+  </div>
+<br>
+  <button (click)="calcularHidratacao()">Calcular Hidratação Diária</button>
+
+  <div *ngIf="resultado || resultadoLegal" class="resultado">
+    <h2>Quantidade de Água Necessária:</h2>
+    <p>{{ resultado }} litros por dia</p>
+    <p>{{ resultadoLegal }}</p>
+    <p>{{ garrafas500ml }} garrafas de 500ml por dia</p>
+    <p>Depois de beber, ajude a mãe natureza, recicle!</p>
+  </div>
